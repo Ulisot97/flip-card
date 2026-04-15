@@ -1,0 +1,168 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: "KobeMono";
+  font-style: normal;
+  font-display: swap;
+  src:
+    local("KobeMono"),
+    url("fonts/KodeMono.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-display: swap;
+  src:
+    local("Outfit"),
+    url("fonts/Outfit.woff2") format("woff2");
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #555;
+}
+
+.flip-container {
+  --sizeW: 450px;
+  --sizeH: 275px;
+  background-color: transparent;
+  width: var(--sizeW);
+  height: var(--sizeH);
+  perspective: 1000px;
+  perspective-origin: 20% 50%;
+}
+.card {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 1s;
+  transform-style: preserve-3d;
+}
+.flip-container:active .card {
+  transform: rotateY(180deg);
+}
+.front {
+  display: grid;
+  grid-template-rows: repeat(2, 1fr) 2fr 1fr;
+  background-color: #ff0000;
+  color: #fff;
+  font-family: "Outfit", sans-serif;
+  & header {
+    text-align: end;
+    padding: 0.3rem 0 0.3rem 0.3rem;
+    margin-right: 44px;
+  }
+  & main {
+    --size: 2rem;
+    font-size: var(--size);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    & p:first-child {
+      font-family: "KobeMono", sans-serif;
+    }
+    & p:nth-child(2) {
+      align-self: flex-end;
+      margin-right: 44px;
+    }
+  }
+
+  & div {
+    justify-self: flex-start;
+    margin-left: 43px;
+    & img {
+      --size: 50px;
+      width: var(--size);
+      aspect-ratio: 1;
+    }
+  }
+  & footer {
+    display: flex;
+    justify-content: space-between;
+    margin-right: 44px;
+    & span {
+      font-size: 1.5rem;
+      margin-left: 44px;
+      text-align: center;
+      align-self: center;
+    }
+    & img {
+      --size: 70px;
+      object-fit: contain;
+      width: var(--size);
+      aspect-ratio: 1;
+    }
+  }
+}
+.back {
+  background-color: #0000ff;
+  color: white;
+  transform: rotateY(180deg);
+  font-size: 2rem;
+  display: grid;
+  grid-template-rows: 1fr repeat(2, 2fr) repeat(2, 1fr);
+  font-family: "Outfit", sans-serif;
+  & header {
+    align-self: center;
+  }
+  .magnetic-band {
+    background: #000;
+    align-items: center;
+  }
+  .zip-code {
+    align-self: center;
+    background: #aaa;
+    display: flex;
+    justify-content: end;
+    margin-left: 10px;
+    margin-right: 10px;
+    & p {
+      padding: 0.5rem;
+    }
+  }
+  .paragraph-1 {
+    --margin: 15%;
+    text-align: center;
+    margin-left: var(--margin);
+    margin-right: var(--margin);
+    justify-self: center;
+  }
+  .paragraph-2 {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
+    justify-self: center;
+    font-size: 0.8rem;
+  }
+}
+
+.front,
+.back {
+  border-radius: 10px;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  font-size: 1rem;
+  background-image:
+    linear-gradient(rgba(255, 100, 0, 0.7), rgba(155, 45, 70, 0.7)), url(images/bg.svg);
+}
+
+footer {
+  display: flex;
+  align-items: end;
+}
